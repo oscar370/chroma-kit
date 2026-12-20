@@ -4,9 +4,6 @@
   "workspaces": {
     "": {
       "name": "chroma-kit",
-      "dependencies": {
-        "bits-ui": "^2.24.3",
-      },
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@material/material-color-utilities": "^0.4.0",
@@ -23,6 +20,7 @@
         "@vitejs/devtools-vite": "^0.8.3",
         "@vitejs/devtools-vitest": "^0.8.3",
         "@vitest/browser-playwright": "^5.1.0",
+        "bits-ui": "^2.24.3",
         "eslint": "^10.15.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-svelte": "^3.24.1",
