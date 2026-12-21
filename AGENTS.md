@@ -1,0 +1,188 @@
+# Chroma Kit
+
+A SvelteKit app for generating and exporting Material Design 3 color themes. It
+produces template-based exports of color palettes computed by the Material Color
+Utilities engine, either from a single seed color or extracted from an image,
+with control over the engine's construction parameters (contrast, tonal
+variants, dark mode, spec version, platform, etc.). Inspired by RealTimeColors.
+
+## Stack
+
+- **Runtime / package manager:** [Bun](https://bun.sh)
+- **Framework:** [SvelteKit](https://svelte.dev/docs/kit) on [Svelte 5](https://svelte.dev/) (runes mode enforced)
+- **Language:** TypeScript (strict mode)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + [daisyUI v5](https://daisyui.com/)
+- **Color engine:** [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities)
+- **Testing:** [Vitest](https://vitest.dev/) (browser + node projects) with Playwright
+- **Lint / format:** ESLint (type-checked) + Prettier
+
+## Commands
+
+Run with `bun run <script>`.
+
+| Command           | Script                           | Purpose                           |
+| ----------------- | -------------------------------- | --------------------------------- |
+| `bun run dev`     | `vite dev`                       | Start the dev server              |
+| `bun run build`   | `vite build`                     | Production build                  |
+| `bun run preview` | `vite preview`                   | Preview the production build      |
+| `bun run check`   | `svelte-check`                   | Type-check `.svelte` and TS files |
+| `bun run lint`    | `prettier --check . && eslint .` | Format + lint checks              |
+| `bun run format`  | `prettier --write .`             | Auto-format                       |
+| `bun run test`    | `vitest --run`                   | Run the full test suite           |
+
+## Conventions
+
+- **Module aliases:** `#lib` → `src/lib` (`#lib/*` → `src/lib/*`).
+- **Svelte 5 runes** (`$state`, `$derived`, `$effect`, `$props`) are enforced
+  project-wide; do not use legacy reactivity syntax.
+- **TypeScript** is strict. Type Svelte props via `$props` and the generated
+  `./$types` module (`LayoutProps`, `PageProps`, etc.).
+- **Styling:** compose Tailwind utilities; use daisyUI components for
+  interactive elements. Global styles and plugin registration live in
+  `src/routes/layout.css`.
+- **Formatting** is Prettier-driven (tabs off, single quotes off, trailing
+  commas, print width 100, Tailwind class sorting).
+- **Comments are written in English**, as are identifiers and messages.
+- **Comment sparingly.** Only write a comment when the code is not
+  self-explanatory, when documenting a workaround, or when a block is very long
+  or has many branches (`if`/`switch`). Never restate what the code already says.
+- **Prefer `type` over `interface`.** Use `interface` only when declaration
+  merging is genuinely required.
+- **Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
+  without a scope** for simplicity (`feat: add color slider`, not
+  `feat(picker): add color slider`).
+- **Do not commit unless explicitly asked.** The agent only creates commits when
+  the prompt or the agreed plan says so.
+- **If an obstacle would modify the plan, stop and ask.** When implementing an
+  agreed plan, if a blocking issue or ambiguity requires deviating from it,
+  pause and check with the user instead of improvising.
+
+## Project structure
+
+```
+src/
+  app.d.ts          # App type declarations
+  app.html          # SvelteKit HTML shell
+  routes/           # SvelteKit routes (layout, page, global CSS)
+  lib/
+    index.ts        # `#lib` entry point
+    assets/         # Static assets (favicon, etc.)
+    components/     # Reusable components
+      layout/       # Layout-level components
+      ui/           # UI primitives
+```
+
+## Color engine
+
+The theme engine is
+[`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities).
+Its full API is documented in
+[`docs/material-color-utilities-api.md`](docs/material-color-utilities-api.md) —
+read that file first when working with colors.
+
+### Core concepts
+
+- **HCT** — the engine's perceptually uniform color space (hue, chroma, tone).
+  Convert ARGB ↔ HCT with `argbFromHex` / `hexFromArgb` / `Hct.fromInt`.
+- **`DynamicScheme`** — resolves a source color into the full set of Material
+  roles. Instantiate a `Scheme*` subclass for the desired style.
+- **`Variant`** — the tonal style (see below).
+- **`MaterialDynamicColors`** — the collection of color roles (`primary`,
+  `onSurface`, `surfaceContainer`, etc.) and the `DynamicColor` objects backing
+  them.
+
+### Construction parameters
+
+Every scheme subclass takes
+`(sourceColorHct, isDark, contrastLevel, specVersion?, platform?)`:
+
+| Parameter        | Type                 | Notes                                    |
+| ---------------- | -------------------- | ---------------------------------------- |
+| `sourceColorHct` | `Hct`                | Seed color, from hex or image extraction |
+| `isDark`         | `boolean`            | Dark mode                                |
+| `contrastLevel`  | `number`             | `-1..1`; `0` is standard                 |
+| `specVersion`    | `"2021" \| "2025"`   | Color spec version                       |
+| `platform`       | `"phone" \| "watch"` | Target platform                          |
+
+### Tonal variants (`Variant`)
+
+| Scheme class       | `Variant`     | Behavior                                           |
+| ------------------ | ------------- | -------------------------------------------------- |
+| `SchemeMonochrome` | `MONOCHROME`  | Grayscale                                          |
+| `SchemeNeutral`    | `NEUTRAL`     | Near-grayscale                                     |
+| `SchemeTonalSpot`  | `TONAL_SPOT`  | Default Material You (Android 12/13)               |
+| `SchemeVibrant`    | `VIBRANT`     | Max colorfulness                                   |
+| `SchemeExpressive` | `EXPRESSIVE`  | Detached from source color                         |
+| `SchemeFidelity`   | `FIDELITY`    | Source color in `primaryContainer`                 |
+| `SchemeContent`    | `CONTENT`     | Source color in `primaryContainer` (content-based) |
+| `SchemeRainbow`    | `RAINBOW`     | Playful, source hue hidden                         |
+| `SchemeFruitSalad` | `FRUIT_SALAD` | Playful, source hue hidden                         |
+
+### Seed input
+
+- **From a color:** `argbFromHex(hex)` → `Hct.fromInt(argb)`.
+- **From an image:** `sourceColorFromImage(imageElement)` (or
+  `sourceColorFromImageBytes`). Internally quantizes pixels
+  (`QuantizerCelebi`) and scores candidates (`Score`).
+
+### Resolving colors
+
+```ts
+import { Hct, SchemeTonalSpot, argbFromHex, hexFromArgb } from "@material/material-color-utilities";
+
+const seed = Hct.fromInt(argbFromHex("#6750a4"));
+const scheme = new SchemeTonalSpot(seed, false, 0);
+
+hexFromArgb(scheme.primary); // primary role
+hexFromArgb(scheme.onPrimaryContainer);
+hexFromArgb(scheme.surface);
+```
+
+### Advanced helpers
+
+- **`Contrast`** — tone-based contrast ratio helpers.
+- **`Blend`** — harmonize/blend hues in HCT or CAM16-UCS.
+- **`TemperatureCache`** — warm/cool, analogous, and complementary colors.
+- **`DislikeAnalyzer`** — detect/fix universally disliked colors.
+
+### SSR caveat
+
+`@material/material-color-utilities@0.4.0` ships an ESM file that imports
+`./dynamic_color` without the `.js` extension, which Node cannot resolve during
+SSR. `vite.config.ts` sets
+`ssr.noExternal: ["@material/material-color-utilities"]` to bundle it — keep
+that setting in place if the package is upgraded.
+
+## Architecture decisions
+
+Decisions live in [`docs/adr/`](docs/adr/). Read the relevant ADR before
+changing the area it covers.
+
+- [ADR 0001](docs/adr/0001-color-picker-fixed-hsb-area.md) — color picker uses a
+  fixed HSB area and a format-only space selector.
+
+## Testing
+
+Vitest runs two projects (see `vite.config.ts`):
+
+- **`client`** — browser mode via Playwright (Chromium); matches
+  `src/**/*.svelte.{test,spec}.{js,ts}`.
+- **`server`** — Node environment; matches `src/**/*.{test,spec}.{js,ts}`,
+  excluding `.svelte` specs.
+
+Playwright browsers come from Nix, not `playwright install`: `devenv.nix` points
+`PLAYWRIGHT_BROWSERS_PATH` at `playwright-driver.browsers` from the
+`nixpkgs-playwright` input pinned in `devenv.yaml`. The npm `playwright` version
+in `package.json` must exactly match that nixpkgs version (checked on shell entry
+by `playwright-check`). To upgrade, bump both together.
+
+Write component tests as `.svelte.spec.ts` files (using
+`vitest-browser-svelte`) and pure-logic tests as `.spec.ts`.
+
+## Skills
+
+Use the project skills via the `skill` tool when a task matches:
+
+- **`daisyui`** — required whenever writing HTML/JSX (daisyUI components).
+- **`svelte-code-writer`** / **`svelte5-best-practices`** — required for any Svelte component/module work.
+- **`tailwind-css-patterns`**, **`typescript-advanced-types`**, **`vite`**, **`vitest`**, **`bun`**, **`playwright-best-practices`** — use as relevant.
