@@ -1,0 +1,67 @@
+{
+  "skills": {
+    "accessibility": {
+      "computedHash": "",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "bun": {
+      "computedHash": "",
+      "source": "midudev/autoskills",
+      "sourceType": "autoskills-registry"
+    },
+    "daisyui": {
+      "commit": "6b542047b900ec4c5a864c8397afc7486883b8be",
+      "computedHash": "1585d0a690f9507ed11b0e744b56b6fdbccd8e11ae192e0b1f71814cc312c687",
+      "skillPath": "skills/daisyui/SKILL.md",
+      "source": "saadeghi/daisyui",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "computedHash": "",
+      "source": "anthropics/skills",
+      "sourceType": "autoskills-registry"
+    },
+    "playwright-best-practices": {
+      "computedHash": "",
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "autoskills-registry"
+    },
+    "seo": {
+      "computedHash": "",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "svelte-code-writer": {
+      "computedHash": "",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "autoskills-registry"
+    },
+    "svelte5-best-practices": {
+      "computedHash": "",
+      "source": "ejirocodes/agent-skills",
+      "sourceType": "autoskills-registry"
+    },
+    "tailwind-css-patterns": {
+      "computedHash": "",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "autoskills-registry"
+    },
+    "typescript-advanced-types": {
+      "computedHash": "",
+      "source": "wshobson/agents",
+      "sourceType": "autoskills-registry"
+    },
+    "vite": {
+      "computedHash": "",
+      "source": "antfu/skills",
+      "sourceType": "autoskills-registry"
+    },
+    "vitest": {
+      "computedHash": "",
+      "source": "antfu/skills",
+      "sourceType": "autoskills-registry"
+    }
+  },
+  "version": 2
+}
