@@ -6,6 +6,7 @@
     hsb: Hsb;
     size?: number;
     ariaLabel?: string;
+    autofocus?: boolean;
     onchange?: (hsb: Hsb) => void;
   };
 
@@ -13,6 +14,7 @@
     hsb = $bindable(),
     size = 256,
     ariaLabel = "Saturation and brightness",
+    autofocus = false,
     onchange,
   }: Props = $props();
 
@@ -93,7 +95,10 @@
   }
 </script>
 
+<!-- Consumers opt in, e.g. to move focus into a popover when it opens. -->
+<!-- svelte-ignore a11y_autofocus -->
 <div
+  {autofocus}
   class="relative cursor-crosshair touch-none rounded-md forced-color-adjust-none focus-visible:shadow-[0_0_0_2px_rgba(0,0,0,0.55),0_0_0_4px_rgba(255,255,255,0.9)] focus-visible:outline-none"
   style:width="{size}px"
   style:height="{size}px"

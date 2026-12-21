@@ -13,6 +13,14 @@ async function setup(hsb: Hsb = VIOLET) {
   return { ...result, changes, slider };
 }
 
+async function renderInPopover(autofocus: boolean) {
+  const popover = document.createElement("div");
+  popover.popover = "auto";
+  document.body.append(popover);
+  await render(ColorArea, { target: popover, props: { hsb: VIOLET, autofocus } });
+  return popover;
+}
+
 async function press(slider: ReturnType<typeof page.getByRole>, keys: string) {
   (slider.element() as HTMLElement).focus();
   await userEvent.keyboard(keys);
@@ -75,6 +83,24 @@ describe("ColorArea.svelte", () => {
     expect(last?.h).toBe(270);
     expect(last?.s).toBeCloseTo(50, 0);
     expect(last?.b).toBeCloseTo(50, 0);
+  });
+
+  it("receives focus when an enclosing popover opens", async () => {
+    const popover = await renderInPopover(true);
+
+    popover.showPopover();
+
+    await expect.element(page.getByRole("slider")).toHaveFocus();
+    popover.remove();
+  });
+
+  it("does not take focus without autofocus", async () => {
+    const popover = await renderInPopover(false);
+
+    popover.showPopover();
+
+    await expect.element(page.getByRole("slider")).not.toHaveFocus();
+    popover.remove();
   });
 
   it("paints the background with the current hue", async () => {
