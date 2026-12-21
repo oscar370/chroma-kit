@@ -1,50 +1,90 @@
+import type { Hsb } from "#lib/color/types";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-svelte";
 import { page, userEvent } from "vitest/browser";
 import ColorArea from "./ColorArea.svelte";
 
+const VIOLET: Hsb = { h: 270, s: 40, b: 60 };
+
+async function setup(hsb: Hsb = VIOLET) {
+  const changes: Hsb[] = [];
+  const result = await render(ColorArea, { hsb, onchange: (next: Hsb) => changes.push(next) });
+  const slider = page.getByRole("slider", { name: "Saturation and brightness" });
+  return { ...result, changes, slider };
+}
+
+async function press(slider: ReturnType<typeof page.getByRole>, keys: string) {
+  (slider.element() as HTMLElement).focus();
+  await userEvent.keyboard(keys);
+}
+
 describe("ColorArea.svelte", () => {
-  it("exposes the area as an accessible slider", async () => {
-    await render(ColorArea, { value: "#6750a4", colorSpace: "hsl" });
+  it("exposes saturation and brightness as an accessible slider", async () => {
+    const { slider } = await setup();
 
-    await expect.element(page.getByRole("slider", { name: "Color area" })).toBeInTheDocument();
+    await expect.element(slider).toBeInTheDocument();
+    await expect
+      .element(slider)
+      .toHaveAttribute("aria-valuetext", "Saturation 40%, brightness 60%");
   });
 
-  it("does not crash when given an invalid hex value", async () => {
-    await render(ColorArea, { value: "not-a-hex", colorSpace: "hsl" });
+  it("changes saturation with the horizontal arrow keys", async () => {
+    const { slider, changes } = await setup();
 
-    await expect.element(page.getByRole("slider", { name: "Color area" })).toBeInTheDocument();
+    await press(slider, "{ArrowRight}");
+
+    expect(changes).toEqual([{ h: 270, s: 41, b: 60 }]);
+    await expect
+      .element(slider)
+      .toHaveAttribute("aria-valuetext", "Saturation 41%, brightness 60%");
   });
 
-  it("changes the color with the arrow keys", async () => {
-    const changes: string[] = [];
-    await render(ColorArea, {
-      value: "#6750a4",
-      colorSpace: "hsl",
-      onchange: (value: string) => changes.push(value),
-    });
+  it("changes brightness with the vertical arrow and page keys", async () => {
+    const { slider, changes } = await setup();
 
-    const slider = page.getByRole("slider", { name: "Color area" });
-    (slider.element() as HTMLCanvasElement).focus();
-    await userEvent.keyboard("{ArrowRight}");
+    await press(slider, "{ArrowUp}{PageDown}");
 
-    expect(changes).toHaveLength(1);
-    expect(changes[0]).toMatch(/^#[0-9a-f]{6}$/);
-    expect(changes[0]).not.toBe("#6750a4");
+    expect(changes).toEqual([
+      { h: 270, s: 40, b: 61 },
+      { h: 270, s: 40, b: 51 },
+    ]);
   });
 
-  it("changes the color when clicking the area", async () => {
-    const changes: string[] = [];
-    await render(ColorArea, {
-      value: "#6750a4",
-      colorSpace: "hsl",
-      onchange: (value: string) => changes.push(value),
-    });
+  it("does not emit when the value is already at its bound", async () => {
+    const { slider, changes } = await setup({ h: 270, s: 100, b: 60 });
 
-    const slider = page.getByRole("slider", { name: "Color area" });
+    await press(slider, "{ArrowRight}");
+
+    expect(changes).toEqual([]);
+  });
+
+  it("keeps the hue when saturation drops to zero", async () => {
+    const { slider, changes } = await setup();
+
+    await press(slider, "{Home}");
+
+    expect(changes).toEqual([{ h: 270, s: 0, b: 60 }]);
+  });
+
+  it("sets saturation and brightness from a click", async () => {
+    const { slider, changes } = await setup();
+
     await slider.click({ position: { x: 128, y: 128 } });
 
-    expect(changes.length).toBeGreaterThan(0);
-    expect(changes[changes.length - 1]).toMatch(/^#[0-9a-f]{6}$/);
+    const last = changes.at(-1);
+    expect(last?.h).toBe(270);
+    expect(last?.s).toBeCloseTo(50, 0);
+    expect(last?.b).toBeCloseTo(50, 0);
+  });
+
+  it("paints the background with the current hue", async () => {
+    const { slider, rerender } = await setup({ h: 120, s: 40, b: 60 });
+    const element = slider.element() as HTMLElement;
+
+    expect(getComputedStyle(element).backgroundColor).toBe("rgb(0, 255, 0)");
+
+    await rerender({ hsb: { h: 240, s: 40, b: 60 } });
+
+    expect(getComputedStyle(element).backgroundColor).toBe("rgb(0, 0, 255)");
   });
 });
