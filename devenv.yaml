@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+inputs:
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/rolling
+  # Pinned to playwright@1.65.2 — must match "playwright" in package.json.
+  # See https://search.nixos.org/packages?channel=unstable&query=playwright-driver
+  nixpkgs-playwright:
+    url: github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6
