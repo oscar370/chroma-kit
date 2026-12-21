@@ -2,6 +2,8 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-20
+- **Amended:** 2026-12-20 — added OKLCH as a fourth text format, sRGB gamut
+  mapping, and the shared 8-bit RGB rule. The area renders with CSS gradients.
 
 ## Context
 
@@ -48,8 +50,9 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
 1. **The area is fixed to saturation × brightness (HSB)** and the slider
    always controls hue. `ColorArea` drops `colorSpace`, `xChannel` and
    `yChannel`.
-2. **The space selector (HEX, RGB, HSL) only controls the text input format.**
-   It does not affect the area, the slider, or the internal state.
+2. **The format selector (HEX, RGB, HSL, OKLCH) only controls the text input
+   format.** It does not affect the area, the slider, or the internal state.
+   OKLCH is added to the RealTimeColors set because it is common in modern CSS.
 3. **The shared state is always HSB** (`{ h, s, b }`), owned by the picker and
    bound into `ColorArea` and the hue slider. The hex value is derived from it,
    never used to rebuild it while the user edits.
@@ -58,6 +61,15 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
    is kept.
 5. **The input accepts any supported format** regardless of the selected one
    and reformats to the selected format on blur.
+6. **Every format is derived from the same 8-bit RGB color** that becomes the
+   seed hex, so switching format never changes the color. Each format uses the
+   fewest decimals that still parse back to the same 8-bit color.
+7. **OKLCH input outside the sRGB gamut is mapped by reducing chroma** while
+   keeping lightness and hue, since the engine only accepts sRGB and relies
+   mostly on hue. Clipping each RGB channel is rejected because it shifts hue.
+8. **`ColorArea` renders with CSS gradients** (black and white gradients over
+   `hsl(h 100% 50%)`), which match the HSB formula within rounding. It needs
+   `forced-color-adjust: none` so forced-colors mode keeps the background.
 
 ## Alternatives considered
 
@@ -85,6 +97,6 @@ Extra sophistication should go towards exposing what the engine uses, not
 towards configurable axes. Reconsider this ADR if the product needs:
 
 - An HCT-based area (chroma × tone for a given hue), which matches the engine
-  but has an irregular gamut boundary.
+  but has an irregular gamut boundary and would need canvas rendering again.
 - Showing the seed's HCT values or warning when the selected variant ignores
   chroma and tone.
