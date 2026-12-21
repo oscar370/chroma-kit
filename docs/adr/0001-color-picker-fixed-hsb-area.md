@@ -4,6 +4,9 @@
 - **Date:** 2026-12-20
 - **Amended:** 2026-12-20 — added OKLCH as a fourth text format, sRGB gamut
   mapping, and the shared 8-bit RGB rule. The area renders with CSS gradients.
+- **Amended:** 2026-12-20 — gamut mapping clips only rounding-level excess;
+  hue preservation also covers external values; the picker passes state with
+  `onchange` instead of `bind:`.
 
 ## Context
 
@@ -54,11 +57,13 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
    format.** It does not affect the area, the slider, or the internal state.
    OKLCH is added to the RealTimeColors set because it is common in modern CSS.
 3. **The shared state is always HSB** (`{ h, s, b }`), owned by the picker and
-   bound into `ColorArea` and the hue slider. The hex value is derived from it,
-   never used to rebuild it while the user edits.
-4. **Hue preservation happens in one place:** parsing typed input. When the
-   parsed color is achromatic, the previous hue (and saturation, for black)
-   is kept.
+   passed to `ColorArea` and the hue slider, which report changes through
+   `onchange`. The hex value is derived from it, never used to rebuild it after
+   the picker's own changes: rounding to 8 bits would snap the state to a
+   quantized color.
+4. **Hue preservation happens in one place:** `rgbToHsb(rgb, previous)`, used
+   for typed input and external value changes. When the color is achromatic,
+   the previous hue (and saturation, for black) is kept.
 5. **The input accepts any supported format** regardless of the selected one
    and reformats to the selected format on blur.
 6. **Every format is derived from the same 8-bit RGB color** that becomes the
@@ -66,7 +71,10 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
    fewest decimals that still parse back to the same 8-bit color.
 7. **OKLCH input outside the sRGB gamut is mapped by reducing chroma** while
    keeping lightness and hue, since the engine only accepts sRGB and relies
-   mostly on hue. Clipping each RGB channel is rejected because it shifts hue.
+   mostly on hue. The only exception is excess at rounding level (OKLab
+   distance below `0.001`), which is clipped: formatted text of an sRGB color
+   near a gamut cusp, such as pure blue, lands just outside the gamut, and
+   reducing chroma there would change the color noticeably.
 8. **`ColorArea` renders with CSS gradients** (black and white gradients over
    `hsl(h 100% 50%)`), which match the HSB formula within rounding. It needs
    `forced-color-adjust: none` so forced-colors mode keeps the background.
@@ -79,6 +87,11 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
   most variants. It does not increase control over the generated theme.
 - **Sharing state through hex.** Rejected because of the achromatic hue loss
   described above.
+- **Clipping each RGB channel** for out-of-gamut OKLCH. Rejected because it
+  shifts hue.
+- **CSS Color 4 gamut mapping.** Rejected. It clips once the result is within a
+  just noticeable difference (OKLab distance `0.02`), which shifts the hue of
+  light, low-chroma colors by up to ~20°.
 
 ## Consequences
 
