@@ -15,6 +15,27 @@ const HUE_NAMES: readonly (readonly [number, HueName])[] = [
   [345, "magenta"],
 ];
 
+/**
+ * Hue shared by HSB and HSL, from channels in `0–1`. Returns `null` for
+ * achromatic colors, whose hue is undefined.
+ */
+export function hueFromChannels(r: number, g: number, b: number): number | null {
+  const max = Math.max(r, g, b);
+  const delta = max - Math.min(r, g, b);
+  if (delta === 0) return null;
+
+  let hue: number;
+  if (max === r) {
+    hue = (g - b) / delta + (g < b ? 6 : 0);
+  } else if (max === g) {
+    hue = (b - r) / delta + 2;
+  } else {
+    hue = (r - g) / delta + 4;
+  }
+
+  return hue * 60;
+}
+
 /** Approximate color name for a hue, for screen reader announcements. */
 export function hueName(hue: number): HueName {
   const normalized = normalizeHue(hue);

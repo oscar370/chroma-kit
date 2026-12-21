@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { hueName } from "./hue";
+import { hueFromChannels, hueName } from "./hue";
+
+describe("hueFromChannels", () => {
+  it("computes the hue of chromatic colors", () => {
+    expect(hueFromChannels(1, 0, 0)).toBe(0);
+    expect(hueFromChannels(0, 1, 0)).toBe(120);
+    expect(hueFromChannels(0, 0, 1)).toBe(240);
+    expect(hueFromChannels(1, 0, 1)).toBe(300);
+  });
+
+  it("returns null for achromatic colors", () => {
+    expect(hueFromChannels(0.5, 0.5, 0.5)).toBeNull();
+    expect(hueFromChannels(0, 0, 0)).toBeNull();
+  });
+});
 
 describe("hueName", () => {
   it.each([
