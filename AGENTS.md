@@ -46,6 +46,10 @@ Run with `bun run <script>`.
 - **Comment sparingly.** Only write a comment when the code is not
   self-explanatory, when documenting a workaround, or when a block is very long
   or has many branches (`if`/`switch`). Never restate what the code already says.
+- **Components do one job.** Build primitives that do only what is necessary
+  (e.g. an input without its label). Expose what composition needs (`id`,
+  `ariaLabel`) instead of bundling related elements. Compose them in a separate
+  component only when a real use case requires it.
 - **Prefer `type` over `interface`.** Use `interface` only when declaration
   merging is genuinely required.
 - **Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
