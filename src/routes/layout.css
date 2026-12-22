@@ -1,6 +1,5 @@
 @import "@fontsource-variable/roboto";
 @import "tailwindcss";
-@plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 @plugin "daisyui";
 
