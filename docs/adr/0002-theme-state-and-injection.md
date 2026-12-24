@@ -97,9 +97,12 @@ over layered ones regardless of specificity or order.
 
 10. **Data flows one way.** `ThemeState` is initialized from
     `page.url.searchParams` on load and owns the state afterwards. A debounced
-    `$effect` writes the URL with `replaceState` from `$app/navigation`. The
-    debounce is needed because `ColorArea` drags emit many changes and browsers
-    rate-limit `history.replaceState`.
+    `$effect` writes the URL with
+    `goto(url, { replace: true, shallow: true, state })` from `$app/navigation`
+    (`replaceState` is deprecated). It updates the URL without navigating,
+    adding history entries, or resetting focus and scroll. The debounce is
+    needed because `ColorArea` drags emit many changes and browsers rate-limit
+    `history.replaceState`.
 11. **Opening a shared link** fills `ColorPicker` with the seed. `ImagePicker`
     keeps its placeholder image even if it does not match the applied colors.
 
