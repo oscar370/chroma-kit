@@ -1,11 +1,13 @@
 <script lang="ts">
-  import "./layout.css";
+  import favicon from "#lib/assets/favicon.svg";
+  import Toolbar from "#lib/components/layouts/Toolbar.svelte";
+  import { parseConfig, serializeConfig } from "#lib/theme/config";
+  import { toDaisyCss } from "#lib/theme/daisy";
+  import { setThemeState, ThemeState } from "#lib/theme/state.svelte";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import favicon from "#lib/assets/favicon.svg";
-  import { parseConfig, serializeConfig } from "#lib/theme/config";
-  import { setThemeState, ThemeState } from "#lib/theme/state.svelte";
   import type { LayoutProps } from "./$types";
+  import "./layout.css";
 
   const URL_SYNC_DELAY = 300;
 
@@ -13,6 +15,7 @@
 
   const themeState = setThemeState(new ThemeState(parseConfig(page.url.searchParams)));
 
+  let themeCss = $derived(toDaisyCss(themeState.theme));
   let search = $derived(`?${serializeConfig(themeState.config).toString()}`);
 
   // Debounced because pickers emit many changes per second and browsers
@@ -33,6 +36,8 @@
 
 <svelte:head>
   <link rel="icon" href={favicon} />
+  <svelte:element this={"style"}>{themeCss}</svelte:element>
 </svelte:head>
 
+<Toolbar />
 {@render children()}

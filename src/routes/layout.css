@@ -1,7 +1,11 @@
 @import "@fontsource-variable/roboto";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes:
+    light --default,
+    dark;
+}
 
 @utility select {
   @supports (appearance: base-select) {
