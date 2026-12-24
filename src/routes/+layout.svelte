@@ -1,6 +1,6 @@
 <script lang="ts">
   import favicon from "#lib/assets/favicon.svg";
-  import Toolbar from "#lib/components/layouts/Toolbar.svelte";
+  import Toolbar from "#lib/components/layout/Toolbar.svelte";
   import { parseConfig, serializeConfig } from "#lib/theme/config";
   import { toDaisyCss } from "#lib/theme/daisy";
   import { setThemeState, ThemeState } from "#lib/theme/state.svelte";
