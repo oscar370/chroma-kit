@@ -35,8 +35,28 @@ export const VARIANT_SLUGS: Record<Variant, string> = {
   [Variant.FRUIT_SALAD]: "fruit-salad",
 };
 
-const SPEC_VERSIONS: readonly SpecVersion[] = ["2021", "2025"];
-const PLATFORMS: readonly Platform[] = ["phone", "watch"];
+export const SPEC_VERSIONS: readonly SpecVersion[] = ["2021", "2025"];
+export const PLATFORMS: readonly Platform[] = ["phone", "watch"];
+
+// Mirrors the private `DynamicScheme.maybeFallbackSpecVersion`: other variants
+// silently fall back to the 2021 spec.
+const SPEC_2025_VARIANTS: ReadonlySet<Variant> = new Set([
+  Variant.NEUTRAL,
+  Variant.TONAL_SPOT,
+  Variant.VIBRANT,
+  Variant.EXPRESSIVE,
+]);
+
+export const supportsSpec2025 = (variant: Variant): boolean => SPEC_2025_VARIANTS.has(variant);
+
+/** The spec version the engine actually uses for this config. */
+export function effectiveSpecVersion(config: ThemeConfig): SpecVersion {
+  return supportsSpec2025(config.variant) ? config.specVersion : "2021";
+}
+
+/** The engine only reads `platform` with the 2025 spec. */
+export const platformApplies = (config: ThemeConfig): boolean =>
+  effectiveSpecVersion(config) === "2025";
 
 function parseSeed(value: string | null): string {
   const rgb = value === null ? null : hexToRgb(value);

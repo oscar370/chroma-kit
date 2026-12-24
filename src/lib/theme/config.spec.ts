@@ -1,6 +1,15 @@
 import { Variant } from "@material/material-color-utilities";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, parseConfig, serializeConfig, type ThemeConfig } from "./config";
+import {
+  DEFAULT_CONFIG,
+  effectiveSpecVersion,
+  parseConfig,
+  platformApplies,
+  serializeConfig,
+  supportsSpec2025,
+  type ThemeConfig,
+} from "./config";
+import { generateTheme } from "./generate";
 
 const parse = (query: string) => parseConfig(new URLSearchParams(query));
 
@@ -72,4 +81,29 @@ describe("serializeConfig", () => {
       expect(parseConfig(serializeConfig(config))).toEqual(config);
     }
   );
+});
+
+// Checked against the engine so a library upgrade that changes which variants
+// support the 2025 spec, or where `platform` applies, fails here.
+describe("spec and platform support", () => {
+  const variants = Object.values(Variant).filter((value) => typeof value === "number");
+  const differs = (a: ThemeConfig, b: ThemeConfig) =>
+    JSON.stringify(generateTheme(a)) !== JSON.stringify(generateTheme(b));
+
+  it.each(variants)("matches the engine fallback for variant %i", (variant) => {
+    const config: ThemeConfig = { ...DEFAULT_CONFIG, variant, specVersion: "2025" };
+    const spec2021: ThemeConfig = { ...config, specVersion: "2021" };
+
+    expect(differs(config, spec2021)).toBe(supportsSpec2025(variant));
+    expect(effectiveSpecVersion(config)).toBe(supportsSpec2025(variant) ? "2025" : "2021");
+  });
+
+  it.each(variants)("matches where the engine reads the platform for variant %i", (variant) => {
+    for (const specVersion of ["2021", "2025"] as const) {
+      const config: ThemeConfig = { ...DEFAULT_CONFIG, variant, specVersion };
+      const watch: ThemeConfig = { ...config, platform: "watch" };
+
+      expect(differs(config, watch)).toBe(platformApplies(config));
+    }
+  });
 });
