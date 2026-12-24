@@ -62,7 +62,7 @@ function parseOption<T extends string>(
 }
 
 /** Reads a config from URL params. Missing or invalid values fall back to the default. */
-export function parseConfig(params: URLSearchParams): ThemeConfig {
+export function parseConfig(params: Pick<URLSearchParams, "get">): ThemeConfig {
   return {
     seed: parseSeed(params.get("seed")),
     variant: parseVariant(params.get("variant")),
