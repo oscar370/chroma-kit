@@ -164,6 +164,9 @@ changing the area it covers.
 
 - [ADR 0001](docs/adr/0001-color-picker-fixed-hsb-area.md) — color picker uses a
   fixed HSB area and a format-only space selector.
+- [ADR 0002](docs/adr/0002-theme-state-and-injection.md) — theme state, generation
+  from `allColors`, URL persistence, and daisyUI injection with a theme-controller
+  dark mode.
 
 ## Testing
 
