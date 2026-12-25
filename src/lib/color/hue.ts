@@ -16,7 +16,7 @@ const HUE_NAMES: readonly (readonly [number, HueName])[] = [
 ];
 
 /**
- * Hue shared by HSB and HSL, from channels in `0–1`. Returns `null` for
+ * HSB hue from channels in `0–1`. Returns `null` for
  * achromatic colors, whose hue is undefined.
  */
 export function hueFromChannels(r: number, g: number, b: number): number | null {
