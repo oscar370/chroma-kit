@@ -94,12 +94,13 @@
             </div>
           </div>
           <div class="chat-bubble">
-            see all components <a
+            <a
               class="link"
               target="_blank"
+              rel="noopener noreferrer"
               href="https://daisyui.com/components"
             >
-              Here
+              see all daisyUI components
             </a>
           </div>
         </div>
