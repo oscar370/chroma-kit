@@ -1,7 +1,7 @@
 export type PresetMeta = {
   name: string;
-  /** Language of the exported code, used for highlighting. */
-  language: "css";
+  /** Name in CodeMirror's language catalog. Only used for highlighting. */
+  language: string;
 };
 
 export type Preset = PresetMeta & { id: string; template: string };
