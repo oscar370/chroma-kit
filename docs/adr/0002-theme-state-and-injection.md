@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-24
+- **Amended:** 2026-12-24 — the `localStorage` rule applies only to theme state.
 
 ## Context
 
@@ -82,7 +83,8 @@ over layered ones regardless of specificity or order.
    (`<input type="checkbox" value="dark" class="theme-controller">`). The app
    always starts in light mode, even if the system prefers dark. The mode is not
    persisted.
-9. **The URL is the only persistence.** There is no `localStorage`.
+9. **The URL is the only persistence for theme state**, which is never written
+   to `localStorage`. Other features may use it for their own data.
 
    | Param      | Values                     | Default      |
    | ---------- | -------------------------- | ------------ |
