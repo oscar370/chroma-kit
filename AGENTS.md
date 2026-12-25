@@ -13,6 +13,8 @@ variants, dark mode, spec version, platform, etc.). Inspired by RealTimeColors.
 - **Language:** TypeScript (strict mode)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + [daisyUI v5](https://daisyui.com/)
 - **Color engine:** [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities)
+- **Color conversions:** [culori](https://culorijs.org/) (HSL/OKLCH, gamut mapping, CSS parsing),
+  imported only through `src/lib/color/culori.ts`
 - **Testing:** [Vitest](https://vitest.dev/) (browser + node projects) with Playwright
 - **Lint / format:** ESLint (type-checked) + Prettier
 
@@ -163,7 +165,8 @@ Decisions live in [`docs/adr/`](docs/adr/). Read the relevant ADR before
 changing the area it covers.
 
 - [ADR 0001](docs/adr/0001-color-picker-fixed-hsb-area.md) — color picker uses a
-  fixed HSB area and a format-only space selector.
+  fixed HSB area and a format-only space selector; conversions and parsing are
+  delegated to culori.
 - [ADR 0002](docs/adr/0002-theme-state-and-injection.md) — theme state, generation
   from `allColors`, URL persistence, and daisyUI injection with a theme-controller
   dark mode.
