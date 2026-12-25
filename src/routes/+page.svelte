@@ -36,13 +36,17 @@
   <div class="tabs-box tabs">
     <input class="tab" type="radio" name="generator" aria-label="Color Picker" checked />
     <div class="tab-content border-base-300 bg-base-100 p-6">
-      <label for="seed" class="label">Seed color</label>
-      <ColorPicker id="seed" bind:value={themeState.config.seed} />
+      <div class="mx-auto flex max-w-md flex-col gap-1">
+        <label for="seed" class="label">Seed color</label>
+        <ColorPicker id="seed" bind:value={themeState.config.seed} />
+      </div>
     </div>
 
     <input class="tab" type="radio" name="generator" aria-label="Image" />
     <div class="tab-content border-base-300 bg-base-100 p-6">
-      <ImagePicker defaultSrc={placeholder} onchange={handleImageChange} />
+      <div class="mx-auto max-w-md">
+        <ImagePicker defaultSrc={placeholder} onchange={handleImageChange} />
+      </div>
     </div>
   </div>
 

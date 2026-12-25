@@ -88,10 +88,10 @@
   }
 </script>
 
-<div class="join" style:anchor-name={anchorName}>
+<div class="join w-full" style:anchor-name={anchorName}>
   <button
     type="button"
-    class="btn join-item px-3"
+    class="btn join-item shrink-0 px-3"
     popovertarget={popoverId}
     aria-label="Open color picker"
   >
@@ -104,7 +104,7 @@
   <input
     {id}
     type="text"
-    class={["input join-item w-[calc(28ch+2rem)] tabular-nums", { "input-error": invalid }]}
+    class={["input join-item w-0 grow tabular-nums", { "input-error": invalid }]}
     value={text}
     spellcheck="false"
     autocomplete="off"
@@ -113,7 +113,7 @@
     onkeydown={handleKeydown}
     onblur={handleBlur}
   />
-  <select class="select join-item w-24" aria-label="Color format" bind:value={format}>
+  <select class="select join-item w-24 shrink-0" aria-label="Color format" bind:value={format}>
     {#each COLOR_FORMATS as option (option)}
       <option value={option}>{option.toUpperCase()}</option>
     {/each}

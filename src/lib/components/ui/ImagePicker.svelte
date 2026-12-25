@@ -34,8 +34,8 @@
   }
 </script>
 
-<div class="flex flex-col items-center gap-3">
-  <img {src} {alt} class="max-w-120 rounded-box" />
+<div class="flex items-center gap-4">
+  <img {src} {alt} class="h-17 w-0 grow rounded-box object-cover" />
   <input bind:this={input} {id} type="file" accept="image/*" hidden onchange={handleChange} />
-  <button type="button" class="btn" onclick={() => input.click()}>Change image</button>
+  <button type="button" class="btn shrink-0" onclick={() => input.click()}>Change image</button>
 </div>
