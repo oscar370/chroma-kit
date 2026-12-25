@@ -6,9 +6,10 @@
   import ColorPicker from "#lib/components/ui/ColorPicker.svelte";
   import ImagePicker from "#lib/components/ui/ImagePicker.svelte";
   import { seedFromImage } from "#lib/theme/seed";
+  import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "#lib/site";
   import { getThemeState } from "#lib/theme/state.svelte";
 
-  const DESCRIPTION =
+  const TAGLINE =
     "Generate Material Design 3 color themes from a color or an image, and export them as code.";
 
   const themeState = getThemeState();
@@ -37,14 +38,27 @@
 </script>
 
 <svelte:head>
-  <title>Chroma Kit</title>
-  <meta name="description" content={DESCRIPTION} />
+  <title>{SITE_TITLE}</title>
+  <meta name="description" content={SITE_DESCRIPTION} />
+  <link rel="canonical" href={SITE_URL} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={SITE_TITLE} />
+  <meta property="og:description" content={SITE_DESCRIPTION} />
+  <meta property="og:url" content={SITE_URL} />
+  <meta property="og:image" content={OG_IMAGE.url} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+  <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+  <meta property="og:image:alt" content={OG_IMAGE.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main class="mx-auto flex max-w-7xl flex-col gap-6 p-6 pb-28">
   <header>
     <h1 class="text-3xl font-bold">Chroma Kit</h1>
-    <p class="mt-1 text-base-content/70">{DESCRIPTION}</p>
+    <p class="mt-1 text-base-content/70">{TAGLINE}</p>
   </header>
 
   <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[25rem_minmax(0,1fr)]">
