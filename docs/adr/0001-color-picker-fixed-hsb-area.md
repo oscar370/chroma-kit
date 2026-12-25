@@ -7,6 +7,8 @@
 - **Amended:** 2026-12-20 — gamut mapping clips only rounding-level excess;
   hue preservation also covers external values; the picker passes state with
   `onchange` instead of `bind:`.
+- **Amended:** 2026-12-24 — HSL and OKLCH conversions, gamut mapping and CSS
+  parsing are delegated to culori; the rules above are unchanged.
 
 ## Context
 
@@ -74,10 +76,20 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
    mostly on hue. The only exception is excess at rounding level (OKLab
    distance below `0.001`), which is clipped: formatted text of an sRGB color
    near a gamut cusp, such as pure blue, lands just outside the gamut, and
-   reducing chroma there would change the color noticeably.
+   reducing chroma there would change the color noticeably. Implemented with
+   culori's `clampRgb` (clip) and `clampChroma(color, "oklch")` (chroma
+   reduction).
 8. **`ColorArea` renders with CSS gradients** (black and white gradients over
    `hsl(h 100% 50%)`), which match the HSB formula within rounding. It needs
    `forced-color-adjust: none` so forced-colors mode keeps the background.
+9. **Color science is delegated to [culori](https://culorijs.org/).** It
+   converts between sRGB, HSL and OKLCH, maps to the gamut and parses CSS
+   color functions. The app keeps only its own rules: which inputs are
+   accepted (hex, `rgb()`, `hsl()` and `oklch()`, opaque and without `none`),
+   the decimals of each text format, and the gamut mapping in point 7.
+   `src/lib/color/culori.ts` is the only module that imports culori; it uses
+   the tree-shakeable `culori/fn` entry and registers only the needed modes.
+   HSB stays hand-written because hue preservation (point 4) is app logic.
 
 ## Alternatives considered
 
@@ -91,7 +103,14 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
   shifts hue.
 - **CSS Color 4 gamut mapping.** Rejected. It clips once the result is within a
   just noticeable difference (OKLab distance `0.02`), which shifts the hue of
-  light, low-chroma colors by up to ~20°.
+  light, low-chroma colors by up to ~20°. This is also what culori's
+  `toGamut` implements, so it is not used.
+- **Hand-written conversions and parser** (the first implementation).
+  Replaced. They needed OKLab matrices, linear sRGB transfer functions, a
+  chroma bisection and a tokenizer, all hard to review without color science
+  background. Verified against all 16.7M sRGB colors, culori round-trips every
+  text format, produces identical HEX, RGB and HSL text, and differs from the
+  previous OKLCH text only in the last decimal for 0.24% of colors.
 
 ## Consequences
 
@@ -99,6 +118,10 @@ round-tripping through hex makes the slider jump to 0° or stop responding.
   conversion of channels are no longer needed by the picker.
 - Switching format never changes what the user sees in the area.
 - The RGB area mode disappears; RGB remains available as a text format.
+- culori adds about 6 KB (gzip) to the bundle. Its parser also accepts `turn`
+  and `rad` hue units, which is valid CSS.
+- `@types/culori` declares channels as always defined, but `none` leaves them
+  `undefined`, so the parser checks them explicitly.
 - **Known limitation:** HSB hue is not HCT hue. Moving the area can slightly
   shift the HCT hue the engine sees, and for most variants moving the area has
   little visible effect on the theme. Both reference designs share this
