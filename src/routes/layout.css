@@ -38,6 +38,26 @@
   }
 }
 
+@utility collapse {
+  transition: none;
+
+  &::details-content {
+    transition: none;
+  }
+}
+
+@utility collapse-content {
+  transition: none;
+}
+
+@utility modal {
+  transition: none;
+}
+
+@utility modal-box {
+  transition: none;
+}
+
 body {
   font-family: "Roboto Variable", sans-serif;
 }

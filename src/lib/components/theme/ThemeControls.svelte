@@ -101,12 +101,9 @@
     </div>
   </div>
 
-  <details
-    class="collapse-arrow collapse block overflow-clip border border-base-300"
-    bind:open={advancedOpen}
-  >
+  <details class="collapse-arrow collapse border border-base-300" bind:open={advancedOpen}>
     <summary class="collapse-title">Advanced</summary>
-    <div class="collapse-content grid gap-4 transition-none @md:grid-cols-2">
+    <div class="collapse-content grid gap-4 @md:grid-cols-2">
       <div class="flex flex-col gap-1">
         <label for={ids.spec} class="label">Spec version</label>
         <select

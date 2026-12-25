@@ -43,9 +43,9 @@
     <Swatch {theme} color="outlineVariant" />
   </div>
 
-  <details class="collapse-arrow collapse block overflow-clip border border-base-300">
+  <details class="collapse-arrow collapse border border-base-300">
     <summary class="collapse-title">All {roles.length} roles</summary>
-    <div class="collapse-content grid grid-cols-2 gap-3 transition-none @lg:grid-cols-4">
+    <div class="collapse-content grid grid-cols-2 gap-3 @lg:grid-cols-4">
       {#each roles as role (role)}
         <Swatch {theme} color={role} />
       {/each}
