@@ -74,8 +74,13 @@ src/
   lib/
     index.ts        # `#lib` entry point
     assets/         # Static assets (favicon, etc.)
+    color/          # Color conversions, parsing and formatting
+    theme/          # Theme config (defaults), generation, state and daisyUI mapping
+    template/       # Template export: rendering, state and presets
     components/     # Reusable components
       layout/       # Layout-level components
+      template/     # Export dialog and template editor
+      theme/        # Theme controls, palette and preview
       ui/           # UI primitives
 ```
 
@@ -92,7 +97,8 @@ read that file first when working with colors.
 - **HCT** — the engine's perceptually uniform color space (hue, chroma, tone).
   Convert ARGB ↔ HCT with `argbFromHex` / `hexFromArgb` / `Hct.fromInt`.
 - **`DynamicScheme`** — resolves a source color into the full set of Material
-  roles. Instantiate a `Scheme*` subclass for the desired style.
+  roles. The app instantiates it directly with a `variant`, not through the
+  `Scheme*` subclasses (ADR 0002).
 - **`Variant`** — the tonal style (see below).
 - **`MaterialDynamicColors`** — the collection of color roles (`primary`,
   `onSurface`, `surfaceContainer`, etc.) and the `DynamicColor` objects backing
@@ -100,12 +106,14 @@ read that file first when working with colors.
 
 ### Construction parameters
 
-Every scheme subclass takes
-`(sourceColorHct, isDark, contrastLevel, specVersion?, platform?)`:
+`DynamicScheme` takes an object with these options. The app's default values
+live only in `DEFAULT_CONFIG` (`src/lib/theme/config.ts`); do not repeat them in
+docs or components.
 
 | Parameter        | Type                 | Notes                                    |
 | ---------------- | -------------------- | ---------------------------------------- |
 | `sourceColorHct` | `Hct`                | Seed color, from hex or image extraction |
+| `variant`        | `Variant`            | Tonal style (see below)                  |
 | `isDark`         | `boolean`            | Dark mode                                |
 | `contrastLevel`  | `number`             | `-1..1`; `0` is standard                 |
 | `specVersion`    | `"2021" \| "2025"`   | Color spec version                       |
@@ -128,21 +136,20 @@ Every scheme subclass takes
 ### Seed input
 
 - **From a color:** `argbFromHex(hex)` → `Hct.fromInt(argb)`.
-- **From an image:** `sourceColorFromImage(imageElement)` (or
-  `sourceColorFromImageBytes`). Internally quantizes pixels
-  (`QuantizerCelebi`) and scores candidates (`Score`).
+- **From an image:** `seedFromImage(blob)` (`src/lib/theme/seed.ts`), which
+  downsamples the image and calls `sourceColorFromImageBytes`. Do not use
+  `sourceColorFromImage`: it blocks the main thread on large photos.
 
 ### Resolving colors
 
 ```ts
-import { Hct, SchemeTonalSpot, argbFromHex, hexFromArgb } from "@material/material-color-utilities";
+import { DEFAULT_CONFIG } from "#lib/theme/config";
+import { generateTheme } from "#lib/theme/generate";
 
-const seed = Hct.fromInt(argbFromHex("#6750a4"));
-const scheme = new SchemeTonalSpot(seed, false, 0);
+const theme = generateTheme(DEFAULT_CONFIG);
 
-hexFromArgb(scheme.primary); // primary role
-hexFromArgb(scheme.onPrimaryContainer);
-hexFromArgb(scheme.surface);
+theme.light.primary; // lowercase `#rrggbb`
+theme.dark.onPrimaryContainer;
 ```
 
 ### Advanced helpers
