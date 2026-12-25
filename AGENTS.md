@@ -73,6 +73,7 @@ src/
   routes/           # SvelteKit routes (layout, page, global CSS)
   lib/
     index.ts        # `#lib` entry point
+    site.ts         # Site URL, title, description, OG image and structured data
     assets/         # Static assets (favicon, etc.)
     color/          # Color conversions, parsing and formatting
     theme/          # Theme config (defaults), generation, state and daisyUI mapping
@@ -82,7 +83,22 @@ src/
       template/     # Export dialog and template editor
       theme/        # Theme controls, palette and preview
       ui/           # UI primitives
+static/             # Files served from the site root (robots.txt, sitemap, icons, OG image)
 ```
+
+## SEO
+
+- The site is a single English page at `https://chroma-kit.vercel.app/`. Its
+  URL, title, description, Open Graph image and JSON-LD live only in
+  `src/lib/site.ts`; `src/routes/+page.svelte` renders them in `<svelte:head>`.
+- The canonical URL never includes the query string, because every theme is a
+  shareable variant of the same page.
+- `static/` holds `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, the
+  `og-image.png` (1200×630, cropped from `docs/chroma-kit-homepage.webp`) and
+  the icons derived from `src/lib/assets/favicon.svg` (`favicon.ico`,
+  `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`). Regenerate them if
+  the source images change.
+- Link `static/` files with `asset()` from `$app/paths`.
 
 ## Color engine
 
