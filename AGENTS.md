@@ -12,6 +12,7 @@ variants, dark mode, spec version, platform, etc.). Inspired by RealTimeColors.
 - **Framework:** [SvelteKit](https://svelte.dev/docs/kit) on [Svelte 5](https://svelte.dev/) (runes mode enforced)
 - **Language:** TypeScript (strict mode)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + [daisyUI v5](https://daisyui.com/)
+- **Icons:** [Lucide](https://lucide.dev/) through `@lucide/svelte`
 - **Color engine:** [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities)
 - **Color conversions:** [culori](https://culorijs.org/) (HSL/OKLCH, gamut mapping, CSS parsing),
   imported only through `src/lib/color/culori.ts`
