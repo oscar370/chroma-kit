@@ -3,7 +3,7 @@ import { render } from "vitest-browser-svelte";
 import { page } from "vitest/browser";
 import ComponentPreview from "./ComponentPreview.svelte";
 
-const preview = () => page.getByRole("region", { name: "Preview" });
+const preview = () => page.getByRole("region", { name: "Preview with daisyUI" });
 const primaryButton = () => page.getByRole("button", { name: "primary", exact: true });
 
 describe("ComponentPreview.svelte", () => {
