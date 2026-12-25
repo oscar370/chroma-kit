@@ -1,6 +1,6 @@
 # Material Color Utilities API Reference
 
-> Document written with the assistance of AI, based on version `4.0` of `@material/material-color-utilities`
+> Document written with the assistance of AI, based on version `0.4.0` of `@material/material-color-utilities`
 
 API reference for the non-deprecated surface of
 [`@material/material-color-utilities`](https://www.npmjs.com/package/@material/material-color-utilities)
