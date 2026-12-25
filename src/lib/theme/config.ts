@@ -16,7 +16,7 @@ export type ThemeConfig = {
 };
 
 export const DEFAULT_CONFIG: ThemeConfig = {
-  seed: "0d7c89",
+  seed: "#0d7c89",
   variant: Variant.TONAL_SPOT,
   contrast: 0,
   specVersion: "2021",

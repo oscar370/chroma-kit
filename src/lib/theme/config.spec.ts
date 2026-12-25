@@ -56,7 +56,7 @@ describe("parseConfig", () => {
 
 describe("serializeConfig", () => {
   it("writes only the seed for the default config", () => {
-    expect(serializeConfig(DEFAULT_CONFIG).toString()).toBe("seed=6750a4");
+    expect(serializeConfig(DEFAULT_CONFIG).toString()).toBe("seed=0d7c89");
   });
 
   it("writes params that differ from the default", () => {
