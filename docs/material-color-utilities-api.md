@@ -299,7 +299,7 @@ class TonalPalette {
 Example:
 
 ```ts
-const palette = TonalPalette.fromInt(argbFromHex("#6750a4"));
+const palette = TonalPalette.fromInt(argbFromHex("#ff0000"));
 const tone40 = palette.tone(40);
 console.log(hexFromArgb(tone40));
 ```
@@ -443,7 +443,7 @@ Example:
 ```ts
 import { Hct, SchemeTonalSpot, argbFromHex, hexFromArgb } from "@material/material-color-utilities";
 
-const seed = Hct.fromInt(argbFromHex("#6750a4"));
+const seed = Hct.fromInt(argbFromHex("#ff0000"));
 const light = new SchemeTonalSpot(seed, false, 0);
 const dark = new SchemeTonalSpot(seed, true, 0);
 

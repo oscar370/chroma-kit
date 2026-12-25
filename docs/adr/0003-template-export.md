@@ -190,7 +190,7 @@ src/lib/components/template/   # Modal, template list, editor
 ## Revisit when
 
 - A preset needs a color syntax that `formatColor` does not produce, such as
-  bare channels or `0xFF6750A4`.
+  bare channels or `0xFFRRGGBB`.
 - The list grows enough to need search or categories.
 - Users ask to share edited templates or to submit them as presets from the
   app.

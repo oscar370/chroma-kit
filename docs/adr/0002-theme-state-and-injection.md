@@ -3,6 +3,8 @@
 - **Status:** Accepted
 - **Date:** 2026-12-24
 - **Amended:** 2026-12-24 — the `localStorage` rule applies only to theme state.
+- **Amended:** 2026-12-25 — default values are no longer listed here;
+  `DEFAULT_CONFIG` is their only source.
 
 ## Context
 
@@ -86,16 +88,17 @@ over layered ones regardless of specificity or order.
 9. **The URL is the only persistence for theme state**, which is never written
    to `localStorage`. Other features may use it for their own data.
 
-   | Param      | Values                     | Default      |
-   | ---------- | -------------------------- | ------------ |
-   | `seed`     | hex without `#`            | `0d7c89`     |
-   | `variant`  | `tonal-spot`, `vibrant`, … | `tonal-spot` |
-   | `contrast` | `-1`…`1`                   | `0`          |
-   | `spec`     | `2021`, `2025`             | `2021`       |
-   | `platform` | `phone`, `watch`           | `phone`      |
+   | Param      | Values                     |
+   | ---------- | -------------------------- |
+   | `seed`     | hex without `#`            |
+   | `variant`  | `tonal-spot`, `vibrant`, … |
+   | `contrast` | `-1`…`1`                   |
+   | `spec`     | `2021`, `2025`             |
+   | `platform` | `phone`, `watch`           |
 
-   `seed` is always written. The other params are written only when they differ
-   from the default. Invalid values silently fall back to the default.
+   Defaults live in `DEFAULT_CONFIG` (`src/lib/theme/config.ts`). `seed` is always
+   written. The other params are written only when they differ from the default.
+   Invalid values silently fall back to the default.
 
 10. **Data flows one way.** `ThemeState` is initialized from
     `page.url.searchParams` on load and owns the state afterwards. A debounced

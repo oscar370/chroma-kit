@@ -39,8 +39,8 @@ variants:
 | `TONAL_SPOT`, `NEUTRAL`, `VIBRANT`, `EXPRESSIVE`, `RAINBOW`, `FRUIT_SALAD`, `MONOCHROME` | Used     | Ignored (fixed value) | Ignored                                                                                |
 | `CONTENT`, `FIDELITY`                                                                    | Used     | Used                  | Used for `primaryContainer` / `tertiaryContainer` (`color_spec_2021.js`, `isFidelity`) |
 
-For 7 of 9 variants, including the default `TONAL_SPOT`, only the seed hue
-affects the generated theme.
+For 7 of 9 variants, including `TONAL_SPOT`, only the seed hue affects the
+generated theme.
 
 ### The constant channel problem
 
