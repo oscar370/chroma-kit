@@ -7,3 +7,4 @@ useMode(modeOklch);
 useMode(modeHsl);
 
 export { clampChroma, clampRgb, converter, differenceEuclidean, parse } from "culori/fn";
+export type { Color } from "culori/fn";
