@@ -20,6 +20,7 @@
         class="btn btn-circle btn-ghost p-1"
         href="https://github.com/oscar370/chroma-kit"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <GitHubIcon />
       </a>
