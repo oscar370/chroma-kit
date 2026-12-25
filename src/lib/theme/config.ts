@@ -1,6 +1,6 @@
-import { Variant, type DynamicScheme, type Platform } from "@material/material-color-utilities";
 import { clamp } from "#lib/color/math";
 import { hexToRgb, rgbToHex } from "#lib/color/rgb";
+import { Variant, type DynamicScheme, type Platform } from "@material/material-color-utilities";
 
 // The package does not export `SpecVersion` from its entry point.
 export type SpecVersion = DynamicScheme["specVersion"];
@@ -16,7 +16,7 @@ export type ThemeConfig = {
 };
 
 export const DEFAULT_CONFIG: ThemeConfig = {
-  seed: "#6750a4",
+  seed: "0d7c89",
   variant: Variant.TONAL_SPOT,
   contrast: 0,
   specVersion: "2021",
