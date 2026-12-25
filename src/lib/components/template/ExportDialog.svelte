@@ -21,9 +21,11 @@
   }
 </script>
 
-<button type="button" class="btn btn-circle btn-ghost" aria-label="Export theme" onclick={open}>
-  <CodeXmlIcon class="size-6" />
-</button>
+<div class="tooltip" data-tip="Export theme">
+  <button type="button" class="btn btn-circle btn-ghost" aria-label="Export theme" onclick={open}>
+    <CodeXmlIcon class="size-6" />
+  </button>
+</div>
 
 <dialog bind:this={dialog} class="modal" aria-labelledby="{uid}-title">
   <div class="modal-box flex h-[85dvh] w-11/12 max-w-5xl flex-col gap-4">

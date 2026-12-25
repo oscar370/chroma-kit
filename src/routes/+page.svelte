@@ -7,6 +7,9 @@
   import { seedFromImage } from "#lib/theme/seed";
   import { getThemeState } from "#lib/theme/state.svelte";
 
+  const DESCRIPTION =
+    "Generate Material Design 3 color themes from a color or an image, and export them as code.";
+
   const themeState = getThemeState();
 
   let busy = $state(false);
@@ -32,30 +35,45 @@
   }
 </script>
 
-<main class="flex flex-col gap-6 p-6">
-  <div class="tabs-box tabs">
-    <input class="tab" type="radio" name="generator" aria-label="Color Picker" checked />
-    <div class="tab-content border-base-300 bg-base-100 p-6">
-      <div class="mx-auto flex max-w-md flex-col gap-1">
-        <label for="seed" class="label">Seed color</label>
-        <ColorPicker id="seed" bind:value={themeState.config.seed} />
-      </div>
-    </div>
+<svelte:head>
+  <title>Chroma Kit</title>
+  <meta name="description" content={DESCRIPTION} />
+</svelte:head>
 
-    <input class="tab" type="radio" name="generator" aria-label="Image" />
-    <div class="tab-content border-base-300 bg-base-100 p-6">
-      <div class="mx-auto max-w-md">
-        <ImagePicker defaultSrc={placeholder} onchange={handleImageChange} />
+<main class="mx-auto flex max-w-7xl flex-col gap-6 p-6 pb-28">
+  <header>
+    <h1 class="text-3xl font-bold">Chroma Kit</h1>
+    <p class="mt-1 text-base-content/70">{DESCRIPTION}</p>
+  </header>
+
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[25rem_minmax(0,1fr)]">
+    <aside
+      class="flex flex-col gap-6 rounded-box border border-base-300 p-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto"
+      aria-label="Theme options"
+    >
+      <div class="tabs-border tabs">
+        <input class="tab grow" type="radio" name="generator" aria-label="Color" checked />
+        <div class="tab-content pt-4">
+          <div class="flex flex-col gap-1">
+            <label for="seed" class="label">Seed color</label>
+            <ColorPicker id="seed" bind:value={themeState.config.seed} />
+          </div>
+        </div>
+
+        <input class="tab grow" type="radio" name="generator" aria-label="Image" />
+        <div class="tab-content pt-4">
+          <ImagePicker defaultSrc={placeholder} onchange={handleImageChange} />
+        </div>
       </div>
-    </div>
+
+      <ThemeControls
+        config={themeState.config}
+        onchange={(change) => {
+          Object.assign(themeState.config, change);
+        }}
+      />
+    </aside>
+
+    <ComponentPreview {busy} />
   </div>
-
-  <ThemeControls
-    config={themeState.config}
-    onchange={(change) => {
-      Object.assign(themeState.config, change);
-    }}
-  />
-
-  <ComponentPreview {busy} />
 </main>

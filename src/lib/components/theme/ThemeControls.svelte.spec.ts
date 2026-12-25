@@ -72,8 +72,23 @@ describe("ThemeControls.svelte", () => {
     await expect.element(platform).toBeDisabled();
   });
 
+  it("hides the advanced options while they have their default value", async () => {
+    const { spec, platform } = await setup();
+
+    await expect.element(spec).not.toBeInTheDocument();
+    await expect.element(platform).not.toBeInTheDocument();
+  });
+
+  it("keeps the advanced options open when they go back to their default", async () => {
+    const { spec, rerender } = await setup({ specVersion: "2025" });
+    await rerender({ config: DEFAULT_CONFIG });
+
+    await expect.element(spec).toHaveValue("2021");
+  });
+
   it("enables the platform only with the 2025 spec", async () => {
     const { platform, rerender } = await setup();
+    await page.getByText("Advanced").click();
 
     await expect.element(platform).toBeDisabled();
     await expect.element(platform).toHaveAccessibleDescription("Only applies with the 2025 spec.");

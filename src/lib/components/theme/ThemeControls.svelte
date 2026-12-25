@@ -1,13 +1,15 @@
 <script lang="ts">
-  import { Variant } from "@material/material-color-utilities";
   import {
+    DEFAULT_CONFIG,
     effectiveSpecVersion,
-    PLATFORMS,
     platformApplies,
+    PLATFORMS,
     SPEC_VERSIONS,
     supportsSpec2025,
     type ThemeConfig,
   } from "#lib/theme/config";
+  import { Variant } from "@material/material-color-utilities";
+  import { untrack } from "svelte";
 
   type Props = {
     config: ThemeConfig;
@@ -46,6 +48,15 @@
         : undefined
   );
 
+  // Only the initial state: later changes must not close it while it is in use.
+  let advancedOpen = $state(
+    untrack(
+      () =>
+        config.specVersion !== DEFAULT_CONFIG.specVersion ||
+        config.platform !== DEFAULT_CONFIG.platform
+    )
+  );
+
   const ids = {
     variant: `${uid}-variant`,
     contrast: `${uid}-contrast`,
@@ -56,75 +67,85 @@
   };
 </script>
 
-<div class="grid gap-4 sm:grid-cols-2">
-  <div class="flex flex-col gap-1">
-    <label for={ids.variant} class="label">Variant</label>
-    <select
-      id={ids.variant}
-      class="select w-full"
-      value={config.variant}
-      onchange={(event) => onchange?.({ variant: Number(event.currentTarget.value) })}
-    >
-      {#each VARIANTS as option (option.value)}
-        <option value={option.value}>{option.label}</option>
-      {/each}
-    </select>
-  </div>
-
-  <div class="flex flex-col gap-1">
-    <div class="flex justify-between">
-      <label for={ids.contrast} class="label">Contrast</label>
-      <output for={ids.contrast} class="label tabular-nums">{config.contrast.toFixed(1)}</output>
+<div class="@container flex flex-col gap-4">
+  <div class="grid gap-4 @md:grid-cols-2">
+    <div class="flex flex-col gap-1">
+      <label for={ids.variant} class="label">Variant</label>
+      <select
+        id={ids.variant}
+        class="select w-full"
+        value={config.variant}
+        onchange={(event) => onchange?.({ variant: Number(event.currentTarget.value) })}
+      >
+        {#each VARIANTS as option (option.value)}
+          <option value={option.value}>{option.label}</option>
+        {/each}
+      </select>
     </div>
-    <input
-      id={ids.contrast}
-      type="range"
-      class="range w-full"
-      min="-1"
-      max="1"
-      step="0.1"
-      value={config.contrast}
-      oninput={(event) => onchange?.({ contrast: Number(event.currentTarget.value) })}
-    />
+
+    <div class="flex flex-col gap-1">
+      <div class="flex justify-between">
+        <label for={ids.contrast} class="label">Contrast</label>
+        <output for={ids.contrast} class="label tabular-nums">{config.contrast.toFixed(1)}</output>
+      </div>
+      <input
+        id={ids.contrast}
+        type="range"
+        class="range w-full"
+        min="-1"
+        max="1"
+        step="0.1"
+        value={config.contrast}
+        oninput={(event) => onchange?.({ contrast: Number(event.currentTarget.value) })}
+      />
+    </div>
   </div>
 
-  <div class="flex flex-col gap-1">
-    <label for={ids.spec} class="label">Spec version</label>
-    <select
-      id={ids.spec}
-      class="select w-full"
-      value={effectiveSpecVersion(config)}
-      disabled={!specSupported}
-      aria-describedby={specSupported ? undefined : ids.specHint}
-      onchange={(event) =>
-        onchange?.({ specVersion: event.currentTarget.value as ThemeConfig["specVersion"] })}
-    >
-      {#each SPEC_VERSIONS as version (version)}
-        <option value={version}>{version}</option>
-      {/each}
-    </select>
-    {#if !specSupported}
-      <p id={ids.specHint} class="label text-xs">This variant only supports the 2021 spec.</p>
-    {/if}
-  </div>
+  <details
+    class="collapse-arrow collapse block overflow-clip border border-base-300"
+    bind:open={advancedOpen}
+  >
+    <summary class="collapse-title">Advanced</summary>
+    <div class="collapse-content grid gap-4 transition-none @md:grid-cols-2">
+      <div class="flex flex-col gap-1">
+        <label for={ids.spec} class="label">Spec version</label>
+        <select
+          id={ids.spec}
+          class="select w-full"
+          value={effectiveSpecVersion(config)}
+          disabled={!specSupported}
+          aria-describedby={specSupported ? undefined : ids.specHint}
+          onchange={(event) =>
+            onchange?.({ specVersion: event.currentTarget.value as ThemeConfig["specVersion"] })}
+        >
+          {#each SPEC_VERSIONS as version (version)}
+            <option value={version}>{version}</option>
+          {/each}
+        </select>
+        {#if !specSupported}
+          <p id={ids.specHint} class="label text-xs">This variant only supports the 2021 spec.</p>
+        {/if}
+      </div>
 
-  <div class="flex flex-col gap-1">
-    <label for={ids.platform} class="label">Platform</label>
-    <select
-      id={ids.platform}
-      class="select w-full"
-      value={config.platform}
-      disabled={!platformEnabled}
-      aria-describedby={platformHint && ids.platformHint}
-      onchange={(event) =>
-        onchange?.({ platform: event.currentTarget.value as ThemeConfig["platform"] })}
-    >
-      {#each PLATFORMS as platform (platform)}
-        <option value={platform}>{PLATFORM_LABELS[platform]}</option>
-      {/each}
-    </select>
-    {#if platformHint}
-      <p id={ids.platformHint} class="label text-xs">{platformHint}</p>
-    {/if}
-  </div>
+      <div class="flex flex-col gap-1">
+        <label for={ids.platform} class="label">Platform</label>
+        <select
+          id={ids.platform}
+          class="select w-full"
+          value={config.platform}
+          disabled={!platformEnabled}
+          aria-describedby={platformHint && ids.platformHint}
+          onchange={(event) =>
+            onchange?.({ platform: event.currentTarget.value as ThemeConfig["platform"] })}
+        >
+          {#each PLATFORMS as platform (platform)}
+            <option value={platform}>{PLATFORM_LABELS[platform]}</option>
+          {/each}
+        </select>
+        {#if platformHint}
+          <p id={ids.platformHint} class="label text-xs">{platformHint}</p>
+        {/if}
+      </div>
+    </div>
+  </details>
 </div>
