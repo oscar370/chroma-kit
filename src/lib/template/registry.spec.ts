@@ -2,6 +2,8 @@ import type { ColorFormat } from "#lib/color/types";
 import { DEFAULT_CONFIG } from "#lib/theme/config";
 import { toDaisyCss } from "#lib/theme/daisy";
 import { generateTheme } from "#lib/theme/generate";
+import { LanguageDescription } from "@codemirror/language";
+import { languages } from "@codemirror/language-data";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_PRESET_ID, PRESETS } from "./registry";
 import { renderTemplate } from "./render";
@@ -34,7 +36,11 @@ describe("PRESETS", () => {
     expect(new Set(PRESETS.map(({ name }) => name)).size).toBe(PRESETS.length);
   });
 
-  describe.each(PRESETS)("$name", ({ template }) => {
+  describe.each(PRESETS)("$name", ({ language, template }) => {
+    it("uses a language from CodeMirror's catalog", () => {
+      expect(LanguageDescription.matchLanguageName(languages, language, false)).not.toBeNull();
+    });
+
     it.each(FORMATS)("renders in %s", (format) => {
       expect(renderTemplate(template, theme, format)).toMatchObject({ ok: true });
     });

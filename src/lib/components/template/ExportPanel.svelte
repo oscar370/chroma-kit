@@ -6,6 +6,7 @@
   import type { ThemeState } from "#lib/theme/state.svelte";
   import { CopyPlusIcon, RotateCcwIcon, TrashIcon } from "@lucide/svelte";
   import { untrack } from "svelte";
+  import CodeEditor from "./CodeEditor.svelte";
   import TemplateList from "./TemplateList.svelte";
 
   type Props = {
@@ -37,7 +38,7 @@
 </script>
 
 <div
-  class="grid min-h-0 grow grid-rows-[minmax(0,12rem)_minmax(0,1fr)] gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:grid-rows-1"
+  class="grid min-h-0 grow grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,12rem)_minmax(0,1fr)] gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:grid-rows-1"
 >
   <TemplateList {templates} />
 
@@ -78,20 +79,24 @@
     </div>
 
     {#if view === "template"}
-      <textarea
-        class="textarea min-h-0 w-full grow resize-none font-mono"
-        aria-label="Template"
-        aria-invalid={!result.ok}
-        aria-describedby="{uid}-error"
-        spellcheck="false"
-        value={templates.template}
-        oninput={(event) => templates.edit(event.currentTarget.value)}></textarea>
+      {#key selected.id}
+        <CodeEditor
+          ariaLabel="Template"
+          language={selected.language}
+          theme={themeState.theme}
+          value={templates.template}
+          error={result.ok ? undefined : result}
+          describedBy="{uid}-error"
+          onchange={(value: string) => templates.edit(value)}
+        />
+      {/key}
     {:else}
-      <textarea
-        class="textarea min-h-0 w-full grow resize-none font-mono"
-        aria-label="Result"
+      <CodeEditor
+        ariaLabel="Result"
+        language={selected.language}
         readonly
-        value={result.ok ? result.output : ""}></textarea>
+        value={result.ok ? result.output : ""}
+      />
     {/if}
 
     <div id="{uid}-error" role="status">

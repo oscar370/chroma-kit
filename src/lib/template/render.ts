@@ -4,6 +4,8 @@ import type { Theme, ThemeColors } from "#lib/theme/generate";
 import { Liquid, LiquidError } from "liquidjs";
 import type { RenderResult } from "./types";
 
+export const CUSTOM_FILTERS: readonly string[] = ["kebab", ...COLOR_FORMATS];
+
 // liquidjs appends the position to its messages; it is reported separately.
 const POSITION_SUFFIX = /, line:\d+, col:\d+$/;
 

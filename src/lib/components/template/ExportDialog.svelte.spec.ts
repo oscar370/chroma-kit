@@ -31,7 +31,7 @@ describe("ExportDialog.svelte", () => {
     await openDialog();
 
     await expect.element(button("daisyUI v5")).toHaveAttribute("aria-current", "true");
-    expect((editor.element() as HTMLTextAreaElement).value).toContain('@plugin "daisyui/theme"');
+    expect(editor.element().textContent).toContain('@plugin "daisyui/theme"');
   });
 
   it("keeps the selection after closing and reopening", async () => {
@@ -48,14 +48,14 @@ describe("ExportDialog.svelte", () => {
     const themeState = await openDialog();
     await editor.fill("{{ theme.light.primary }}");
     await showResult();
-    await expect.element(result).toHaveValue(themeState.theme.light.primary);
+    await expect.element(result).toHaveTextContent(themeState.theme.light.primary);
 
     themeState.config.seed = "#ff0000";
     const { primary } = themeState.theme.light;
-    await expect.element(result).toHaveValue(primary);
+    await expect.element(result).toHaveTextContent(primary);
 
     await page.getByRole("combobox", { name: "Color format" }).selectOptions("RGB");
-    await expect.element(result).toHaveValue(formatColor(hexToRgb(primary)!, "rgb"));
+    await expect.element(result).toHaveTextContent(formatColor(hexToRgb(primary)!, "rgb"));
   });
 
   it("copies the result while the template is shown", async () => {
@@ -79,12 +79,11 @@ describe("ExportDialog.svelte", () => {
 
   it("marks and resets an edited preset", async () => {
     await openDialog();
-    const original = (editor.element() as HTMLTextAreaElement).value;
     await editor.fill("draft");
     await expect.element(button("daisyUI v5 Modified")).toBeVisible();
 
     await button("Reset").click();
-    await expect.element(editor).toHaveValue(original);
+    await expect.poll(() => editor.element().textContent).toContain('@plugin "daisyui/theme"');
     await expect.element(button("daisyUI v5")).toBeVisible();
   });
 
@@ -94,18 +93,18 @@ describe("ExportDialog.svelte", () => {
 
     await button("Reset presets").click();
     await confirmation.getByRole("button", { name: "Cancel" }).click();
-    await expect.element(editor).toHaveValue("draft");
+    await expect.element(editor).toHaveTextContent("draft");
 
     await button("Reset presets").click();
     await confirmation.getByRole("button", { name: "Reset" }).click();
-    await expect.element(editor).not.toHaveValue("draft");
+    await expect.element(editor).not.toHaveTextContent("draft");
     await expect.element(button("Reset presets")).toBeDisabled();
   });
 
   it("creates, renames and deletes a custom template", async () => {
     await openDialog();
     await button("New template").click();
-    await expect.element(editor).toHaveValue("");
+    await expect.poll(() => editor.element().textContent).toBe("");
 
     await nameInput.fill("My app");
     await editor.click();

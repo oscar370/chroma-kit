@@ -25,7 +25,17 @@ export default defineConfig({
   optimizeDeps: {
     // Loaded on demand by the export dialog. If Vite discovers it then, it
     // reloads the page and closes the dialog.
-    include: ["liquidjs"],
+    include: [
+      "@codemirror/lang-liquid",
+      "@codemirror/language",
+      "@codemirror/language-data",
+      "@codemirror/lint",
+      "@codemirror/state",
+      "@codemirror/view",
+      "@lezer/highlight",
+      "codemirror",
+      "liquidjs",
+    ],
   },
   ssr: {
     // @material/material-color-utilities@0.4.0 ships an ESM file that imports
