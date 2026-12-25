@@ -7,18 +7,16 @@
   import HueSlider from "./HueSlider.svelte";
 
   type Props = {
-    value?: string;
+    value: string;
     format?: ColorFormat;
     id?: string;
     onchange?: (value: string) => void;
   };
 
-  const DEFAULT_VALUE = "#6750a4";
-
   const uid = $props.id();
 
   let {
-    value = $bindable(DEFAULT_VALUE),
+    value = $bindable(),
     format = $bindable("hex"),
     id = `${uid}-input`,
     onchange,
@@ -31,7 +29,7 @@
   // (grays) and saturation (black). `emitted` marks hex values this picker
   // produced, which must not rebuild `hsb`: rounding to 8 bits would snap small
   // keyboard steps back to the previous color.
-  let current: Hsb = rgbToHsb(hexToRgb(DEFAULT_VALUE) ?? { r: 0, g: 0, b: 0 });
+  let current: Hsb = { h: 0, s: 0, b: 0 };
   let emitted: string | undefined;
 
   let hsb = $derived(syncFromValue(value));
