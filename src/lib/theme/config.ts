@@ -16,6 +16,7 @@ export type ThemeConfig = {
 };
 
 export const DEFAULT_CONFIG: ThemeConfig = {
+  // Extracted from `placeholder_image_component.webp`; update both together.
   seed: "#0d7c89",
   variant: Variant.TONAL_SPOT,
   contrast: 0,
