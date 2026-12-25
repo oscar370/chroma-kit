@@ -47,7 +47,7 @@ export default { name: "SCSS", language: "scss" } satisfies PresetMeta;
 - `name` is shown in the list. Include the major version if the output depends
   on it, as in `Tailwind CSS v4`.
 - `language` sets the highlighting. It must be a name or alias from
-  [CodeMirror's catalog](https://github.com/codemirror/language-data/blob/main/src/language-data.ts).
+  [CodeMirror's catalog](https://code.haverbeke.berlin/codemirror/language-data/src/branch/main/src/language-data.ts).
 
 `template.liquid` is the template:
 
