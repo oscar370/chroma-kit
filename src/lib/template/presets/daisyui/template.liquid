@@ -1,0 +1,43 @@
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-primary: {{ theme.light.primary }};
+  --color-primary-content: {{ theme.light.onPrimary }};
+  --color-secondary: {{ theme.light.secondary }};
+  --color-secondary-content: {{ theme.light.onSecondary }};
+  --color-accent: {{ theme.light.tertiary }};
+  --color-accent-content: {{ theme.light.onTertiary }};
+  --color-neutral: {{ theme.light.inverseSurface }};
+  --color-neutral-content: {{ theme.light.inverseOnSurface }};
+  --color-base-100: {{ theme.light.surfaceContainerLowest }};
+  --color-base-200: {{ theme.light.surfaceContainer }};
+  --color-base-300: {{ theme.light.surfaceContainerHighest }};
+  --color-base-content: {{ theme.light.onSurface }};
+  --color-error: {{ theme.light.error }};
+  --color-error-content: {{ theme.light.onError }};
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-primary: {{ theme.dark.primary }};
+  --color-primary-content: {{ theme.dark.onPrimary }};
+  --color-secondary: {{ theme.dark.secondary }};
+  --color-secondary-content: {{ theme.dark.onSecondary }};
+  --color-accent: {{ theme.dark.tertiary }};
+  --color-accent-content: {{ theme.dark.onTertiary }};
+  --color-neutral: {{ theme.dark.inverseSurface }};
+  --color-neutral-content: {{ theme.dark.inverseOnSurface }};
+  --color-base-100: {{ theme.dark.surfaceContainerLowest }};
+  --color-base-200: {{ theme.dark.surfaceContainer }};
+  --color-base-300: {{ theme.dark.surfaceContainerHighest }};
+  --color-base-content: {{ theme.dark.onSurface }};
+  --color-error: {{ theme.dark.error }};
+  --color-error-content: {{ theme.dark.onError }};
+}

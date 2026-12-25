@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+{% for color in theme.light %}
+  --{{ color[0] | kebab }}: {{ color[1] }};
+{%- endfor %}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+{%- for color in theme.dark %}
+    --{{ color[0] | kebab }}: {{ color[1] }};
+{%- endfor %}
+  }
+}
