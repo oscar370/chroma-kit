@@ -7,37 +7,6 @@
     dark;
 }
 
-@utility select {
-  @supports (appearance: base-select) {
-    @media (prefers-reduced-motion: no-preference) {
-      &::picker(select),
-      & select::picker(select) {
-        transform-origin: top;
-        opacity: 0;
-        scale: 0.95;
-        transition-behavior: allow-discrete;
-        transition-property: opacity, scale, display, overlay;
-        transition-duration: 0.2s;
-        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      &:open::picker(select),
-      & select:open::picker(select) {
-        opacity: 1;
-        scale: 1;
-      }
-
-      @starting-style {
-        &:open::picker(select),
-        & select:open::picker(select) {
-          opacity: 0;
-          scale: 0.95;
-        }
-      }
-    }
-  }
-}
-
 @utility collapse {
   transition: none;
 
