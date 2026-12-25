@@ -170,6 +170,9 @@ changing the area it covers.
 - [ADR 0002](docs/adr/0002-theme-state-and-injection.md) — theme state, generation
   from `allColors`, URL persistence, and daisyUI injection with a theme-controller
   dark mode.
+- [ADR 0003](docs/adr/0003-template-export.md) — template export with editable
+  Liquid presets, custom templates kept in `localStorage`, and a CodeMirror
+  editor.
 
 ## Testing
 
