@@ -88,7 +88,7 @@ over layered ones regardless of specificity or order.
 
    | Param      | Values                     | Default      |
    | ---------- | -------------------------- | ------------ |
-   | `seed`     | hex without `#`            | `6750a4`     |
+   | `seed`     | hex without `#`            | `0d7c89`     |
    | `variant`  | `tonal-spot`, `vibrant`, … | `tonal-spot` |
    | `contrast` | `-1`…`1`                   | `0`          |
    | `spec`     | `2021`, `2025`             | `2021`       |
