@@ -6,7 +6,15 @@
   import ColorPicker from "#lib/components/ui/ColorPicker.svelte";
   import ImagePicker from "#lib/components/ui/ImagePicker.svelte";
   import { seedFromImage } from "#lib/theme/seed";
-  import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "#lib/site";
+  import {
+    jsonLdScript,
+    OG_IMAGE,
+    SITE_DESCRIPTION,
+    SITE_NAME,
+    SITE_TITLE,
+    SITE_URL,
+    STRUCTURED_DATA,
+  } from "#lib/site";
   import { getThemeState } from "#lib/theme/state.svelte";
 
   const TAGLINE =
@@ -53,6 +61,9 @@
   <meta property="og:image:height" content={String(OG_IMAGE.height)} />
   <meta property="og:image:alt" content={OG_IMAGE.alt} />
   <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static data, `<` is escaped -->
+  {@html jsonLdScript(STRUCTURED_DATA)}
 </svelte:head>
 
 <main class="mx-auto flex max-w-7xl flex-col gap-6 p-6 pb-28">
