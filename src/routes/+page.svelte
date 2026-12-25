@@ -1,6 +1,7 @@
 <script lang="ts">
   import placeholder from "#lib/assets/placeholder_image_component.webp";
   import ComponentPreview from "#lib/components/theme/ComponentPreview.svelte";
+  import Palette from "#lib/components/theme/Palette.svelte";
   import ThemeControls from "#lib/components/theme/ThemeControls.svelte";
   import ColorPicker from "#lib/components/ui/ColorPicker.svelte";
   import ImagePicker from "#lib/components/ui/ImagePicker.svelte";
@@ -74,6 +75,9 @@
       />
     </aside>
 
-    <ComponentPreview {busy} />
+    <div class="flex flex-col gap-6">
+      <Palette theme={themeState.theme} />
+      <ComponentPreview {busy} />
+    </div>
   </div>
 </main>
