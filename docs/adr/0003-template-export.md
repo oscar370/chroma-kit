@@ -122,7 +122,10 @@ template, and users can also create their own.
     invalid, they live only in memory.
 
 11. **The editor is [CodeMirror 6](https://codemirror.net/)** with
-    `@codemirror/lang-liquid`, using the template's language as its base. Role
+    `@codemirror/lang-liquid`, using the template's language as its base. The
+    language is looked up by name in `@codemirror/language-data`, CodeMirror's
+    catalog, and loaded on demand, so a preset in another language needs no
+    registration. Unknown languages only lose their highlighting. Role
     completions come from walking the `theme` object, as ADR 0002 requires.
     Only the editor component imports CodeMirror.
 12. **The export UI is a modal** with the template list, the format selector, and
@@ -146,7 +149,7 @@ src/lib/components/template/   # Modal, template list, editor
 ### Tests
 
 - One spec renders every preset in every format, so contributed presets are
-  covered automatically.
+  covered automatically. It also checks that their language is in the catalog.
 - The daisyUI preset is checked against `DAISY_ROLES` in
   `src/lib/theme/daisy.ts`, since the mapping exists in both places.
 
