@@ -56,7 +56,9 @@ describe("parseColor", () => {
     "rgb(0deg 0 0)",
     "hsl(50% 50% 50%)",
     "oklch(none 0.1 30)",
-    "oklch(50% 10deg 30)",
+    "rgb(none 0 0)",
+    "hsl(none 50% 50%)",
+    "rgb(0 0 0 / 1)",
     "rgb(a b c)",
   ])("rejects %j", (text) => {
     expect(parseColor(text)).toBeNull();

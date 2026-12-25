@@ -1,5 +1,6 @@
+import { parse, type Color } from "./culori";
 import { hslToRgb, rgbToHsl } from "./hsl";
-import { clamp, normalizeHue } from "./math";
+import { normalizeHue } from "./math";
 import { oklchToRgb, rgbToOklch } from "./oklch";
 import { hexToRgb, rgbToHex, roundRgb } from "./rgb";
 import type { ColorFormat, Rgb } from "./types";
@@ -11,13 +12,9 @@ const OKLCH_LIGHTNESS_DECIMALS = 2;
 const OKLCH_CHROMA_DECIMALS = 5;
 const OKLCH_HUE_DECIMALS = 2;
 
-// CSS Color 4 maps 100% chroma to 0.4 in oklch().
-const OKLCH_CHROMA_PERCENT = 0.4;
-
-const FUNCTION_PATTERN = /^(rgb|hsl|oklch)\(\s*(.*?)\s*\)$/;
-const NUMBER_PATTERN = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|deg)?$/;
-
-type Token = { value: number; unit: "" | "%" | "deg" };
+// culori also parses named colors and other color spaces, which the picker
+// does not support.
+const FUNCTION_PATTERN = /^(rgb|hsl|oklch)\(/;
 
 function round(value: number, decimals: number): number {
   const factor = 10 ** decimals;
@@ -51,55 +48,26 @@ export function formatColor(rgb: Rgb, format: ColorFormat): string {
   }
 }
 
-function parseToken(text: string): Token | null {
-  const match = NUMBER_PATTERN.exec(text);
-  if (!match) return null;
-  return { value: Number(match[1]), unit: (match[2] ?? "") as Token["unit"] };
-}
+function toRgb(color: Color): Rgb | null {
+  // Missing (`none`) channels are undefined; translucent colors are rejected
+  // because the seed is opaque.
+  if (color.alpha !== undefined) return null;
 
-function splitArguments(text: string): Token[] | null {
-  const parts = text.includes(",") ? text.split(",").map((part) => part.trim()) : text.split(/\s+/);
-  if (parts.length !== 3) return null;
-
-  const tokens = parts.map(parseToken);
-  return tokens.every((token) => token !== null) ? tokens : null;
-}
-
-function parseRgbChannel({ value, unit }: Token): number | null {
-  if (unit === "deg") return null;
-  return clamp(0, 255, unit === "%" ? value * 2.55 : value);
-}
-
-function parseHue({ value, unit }: Token): number | null {
-  return unit === "%" ? null : value;
-}
-
-function parsePercent({ value, unit }: Token): number | null {
-  return unit === "deg" ? null : clamp(0, 100, value);
-}
-
-function parseFunction(name: string, tokens: Token[]): Rgb | null {
-  // Each branch validates units per position; any null rejects the color.
-  switch (name) {
+  switch (color.mode) {
     case "rgb": {
-      const [r, g, b] = tokens.map(parseRgbChannel);
-      return r === null || g === null || b === null ? null : roundRgb({ r, g, b });
+      const { r, g, b } = color;
+      if (r === undefined || g === undefined || b === undefined) return null;
+      return roundRgb({ r: r * 255, g: g * 255, b: b * 255 });
     }
     case "hsl": {
-      const h = parseHue(tokens[0]);
-      const s = parsePercent(tokens[1]);
-      const l = parsePercent(tokens[2]);
-      return h === null || s === null || l === null ? null : hslToRgb({ h, s, l });
+      const { h, s, l } = color;
+      if (h === undefined || s === undefined || l === undefined) return null;
+      return hslToRgb({ h, s: s * 100, l: l * 100 });
     }
     case "oklch": {
-      const [lightness, chroma, hue] = tokens;
-      if (lightness.unit === "deg" || chroma.unit === "deg") return null;
-      const h = parseHue(hue);
-      if (h === null) return null;
-
-      const l = lightness.unit === "%" ? lightness.value / 100 : lightness.value;
-      const c = chroma.unit === "%" ? (chroma.value / 100) * OKLCH_CHROMA_PERCENT : chroma.value;
-      return oklchToRgb({ l: clamp(0, 1, l), c: Math.max(0, c), h });
+      const { l, c, h } = color;
+      if (l === undefined || c === undefined || h === undefined) return null;
+      return oklchToRgb({ l, c, h });
     }
     default:
       return null;
@@ -109,9 +77,8 @@ function parseFunction(name: string, tokens: Token[]): Rgb | null {
 /** Parses hex, `rgb()`, `hsl()` or `oklch()` text into an 8-bit color. */
 export function parseColor(text: string): Rgb | null {
   const input = text.trim().toLowerCase();
-  const match = FUNCTION_PATTERN.exec(input);
-  if (!match) return hexToRgb(input);
+  if (!FUNCTION_PATTERN.test(input)) return hexToRgb(input);
 
-  const tokens = splitArguments(match[2]);
-  return tokens ? parseFunction(match[1], tokens) : null;
+  const color = parse(input);
+  return color ? toRgb(color) : null;
 }
