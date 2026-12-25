@@ -88,6 +88,8 @@
               <img
                 src="https://img.daisyui.com/images/profile/people/pouya-saadeghi.webp"
                 alt="Pouya Saadeghi"
+                width="108"
+                height="108"
               />
             </div>
           </div>
@@ -106,7 +108,12 @@
       <!-- card -->
       <div class="card self-start shadow-sm">
         <figure>
-          <img src="https://img.daisyui.com/images/blog/daisyui-5.webp" alt="daisyUI 5 cover" />
+          <img
+            src="https://img.daisyui.com/images/blog/daisyui-5.webp"
+            alt="daisyUI 5 cover"
+            width="960"
+            height="576"
+          />
         </figure>
         <div class="card-body">
           <h3 class="card-title">DaisyUI 5.0</h3>
