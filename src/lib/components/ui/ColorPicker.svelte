@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatColor, parseColor } from "#lib/color/format";
+  import { COLOR_FORMATS, formatColor, parseColor } from "#lib/color/format";
   import { hsbToRgb, rgbToHsb } from "#lib/color/hsb";
   import { hexToRgb, rgbToHex } from "#lib/color/rgb";
   import type { ColorFormat, Hsb } from "#lib/color/types";
@@ -14,12 +14,6 @@
   };
 
   const DEFAULT_VALUE = "#6750a4";
-  const FORMATS: { value: ColorFormat; label: string }[] = [
-    { value: "hex", label: "HEX" },
-    { value: "rgb", label: "RGB" },
-    { value: "hsl", label: "HSL" },
-    { value: "oklch", label: "OKLCH" },
-  ];
 
   const uid = $props.id();
 
@@ -120,8 +114,8 @@
     onblur={handleBlur}
   />
   <select class="select join-item w-24" aria-label="Color format" bind:value={format}>
-    {#each FORMATS as option (option.value)}
-      <option value={option.value}>{option.label}</option>
+    {#each COLOR_FORMATS as option (option)}
+      <option value={option}>{option.toUpperCase()}</option>
     {/each}
   </select>
 </div>

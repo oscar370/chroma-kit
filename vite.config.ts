@@ -22,6 +22,11 @@ export default defineConfig({
       adapter: adapter(),
     }),
   ],
+  optimizeDeps: {
+    // Loaded on demand by the export dialog. If Vite discovers it then, it
+    // reloads the page and closes the dialog.
+    include: ["liquidjs"],
+  },
   ssr: {
     // @material/material-color-utilities@0.4.0 ships an ESM file that imports
     // "./dynamic_color" without the ".js" extension, which Node can't resolve

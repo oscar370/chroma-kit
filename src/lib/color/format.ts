@@ -5,6 +5,8 @@ import { oklchToRgb, rgbToOklch } from "./oklch";
 import { hexToRgb, rgbToHex, roundRgb } from "./rgb";
 import type { ColorFormat, Rgb } from "./types";
 
+export const COLOR_FORMATS: readonly ColorFormat[] = ["hex", "rgb", "hsl", "oklch"];
+
 // Fewest decimals that parse back to the same 8-bit color, verified over all
 // 16.7M colors.
 const HSL_DECIMALS = 1;

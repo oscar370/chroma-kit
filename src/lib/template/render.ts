@@ -1,10 +1,8 @@
-import { formatColor, parseColor } from "#lib/color/format";
+import { COLOR_FORMATS, formatColor, parseColor } from "#lib/color/format";
 import type { ColorFormat } from "#lib/color/types";
 import type { Theme, ThemeColors } from "#lib/theme/generate";
 import { Liquid, LiquidError } from "liquidjs";
 import type { RenderResult } from "./types";
-
-const COLOR_FORMATS: readonly ColorFormat[] = ["hex", "rgb", "hsl", "oklch"];
 
 // liquidjs appends the position to its messages; it is reported separately.
 const POSITION_SUFFIX = /, line:\d+, col:\d+$/;
