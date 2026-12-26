@@ -97,6 +97,11 @@ To export every color, loop over a mode. Each item is a name and value pair:
   states the difference in its name.
 - **Map colors by hand** when the target defines its own names, like daisyUI.
   Loops are for generic targets that accept any name.
+- **Choose colors by what each token does**, not by its name or by how another
+  preset maps it. Text must be readable, and surfaces, buttons and borders must
+  be easy to tell apart in both modes, even if that means using a Material role
+  outside its intended purpose. See the
+  [color mapping criteria](docs/adr/0003-template-export.md#color-mapping-criteria).
 - **Include both modes** if the target supports dark mode.
 - **Force a format only when needed.** If the target does not accept every
   format, use a filter such as `| hex`, so the output is always valid.
