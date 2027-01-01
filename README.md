@@ -100,6 +100,16 @@ Component tests need Chromium. Without devenv, install it with `bunx playwright 
 Export presets are the easiest way to contribute: each one is a folder with a template and its
 name. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
+## Use of AI
+
+Most of the code was written collaboratively, often within the same
+file, so I don't label individual parts as human or AI-written.
+
+All the generated code was reviewed manually and through tests.
+
+- [Architecture decisions](docs/adr/): what I chose, what I rejected and why
+- [AGENTS.md](AGENTS.md): the rules the agents follow in this repo
+
 ## License
 
 Distributed under the GNU General Public License v3.0. See [`LICENSE`](./LICENSE) for details.
