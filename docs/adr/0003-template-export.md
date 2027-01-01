@@ -2,6 +2,8 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-24
+- **Amended:** 2026-12-25 — added the color mapping criteria for hand-written
+  presets.
 
 ## Context
 
@@ -132,6 +134,25 @@ template, and users can also create their own.
     Template and Result views. The copy button always copies the result, and is
     disabled while the template has errors. The modal's content is loaded on
     demand.
+
+### Color mapping criteria
+
+Hand-written presets choose a Material role for each token of the target
+library. When goals conflict, they apply in this order:
+
+1. **Legibility and distinction.** Text is readable on its background, and
+   surfaces, buttons and borders can be told apart in both modes.
+2. **The library's semantics.** Each token does what the library's components
+   expect, even if another library uses the same name differently. `accent` is a
+   brand color in daisyUI (`tertiary`) but a hover surface in shadcn
+   (`surfaceContainerHighest`).
+3. **Material's naming.** Roles are used for their intended purpose unless that
+   conflicts with the points above. daisyUI's `base-100` is
+   `surfaceContainerLowest` instead of `surface` because daisyUI also builds
+   buttons and borders from its three base colors, and this mapping separates
+   them more.
+4. **Consistency between presets.** It only breaks ties. Presets are not
+   expected to look the same across libraries.
 
 ### Module structure
 
