@@ -12,7 +12,7 @@
         "@codemirror/state": "^6.7.6",
         "@codemirror/view": "^6.44.5",
         "@eslint/js": "^10.0.1",
-        "@fontsource-variable/roboto": "5.3.1",
+        "@fontsource-variable/roboto": "6.0.1",
         "@lezer/highlight": "^1.2.5",
         "@lucide/svelte": "^1.96.0",
         "@material/material-color-utilities": "^0.4.0",
@@ -157,7 +157,7 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@fontsource-variable/roboto": ["@fontsource-variable/roboto@5.3.1", "", {}, "sha512-EwmnbMFAw4WSkTuo6P2UFdOxW5EEN/A2dVMWy1w22/NXbH2yo0opHgaN95lbdKYoGsWBv11LbTesm8oX42DijQ=="],
+    "@fontsource-variable/roboto": ["@fontsource-variable/roboto@6.0.1", "", {}, "sha512-WGlSZKgDzoDUWBGtNLfuSSK3o9/cnVaMZpemDB54dbIzfTWCsD2br4nfwMK5SsiQBgwb8JolusfxA/GWCN+iIw=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
